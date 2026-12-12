@@ -108,3 +108,15 @@ footer p{margin:0 0 6px}
 .hero img.photo{max-height:560px;width:auto;margin-inline:auto}
 figure.illus{margin:0;max-width:440px;justify-self:center}
 figure.illus figcaption{font-size:16px;color:var(--soft);margin-top:10px;text-align:center}
+
+/* Three options: Kit, Basic, Wide */
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:980px){.cards.three{grid-template-columns:minmax(0,1fr)}}
+.card figure.mini{margin:0 0 10px;background:var(--blue-pale);border-radius:14px;padding:12px}
+.card.picked{border-color:#b8925a;box-shadow:0 0 0 3px #b8925a}
+.small-note{margin-top:20px;color:var(--soft)}
+.signup fieldset.choice{flex:1 1 100%;border:0;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.signup fieldset.choice legend{width:100%;font-weight:700;font-size:20px;margin-bottom:10px}
+.signup fieldset.choice label{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 18px;border:2px solid #fbf7f0;border-radius:14px;cursor:pointer;font-size:19px}
+.signup fieldset.choice label:has(input:checked){background:#b8925a;color:#16291d;border-color:#b8925a}
+.signup fieldset.choice input{flex:none;min-height:0;width:22px;height:22px;margin:0;accent-color:#1e3a2a}
