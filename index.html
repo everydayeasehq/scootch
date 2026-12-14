@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scootch by Everyday Ease</title>
-<meta name="claude:search" content="Draft one-page website for Scootch, a patent-pending pill-bottle organizer week board from Everyday Ease LLC. Visitors read how it works, compare the Basic and Wide sizes, read the FAQ and join an email list to hear when it is available. Dark green, gold and cream landing page with large, easy-to-read text and an illustrated board.">
+<meta name="claude:search" content="Draft one-page website for Scootch, a patent-pending pill-bottle organizer week board from Everyday Ease LLC. Visitors read how it works, compare the Kit, Basic and Wide options, build a Kit by picking key colors and extra day or night tiles, read the FAQ and join an email list to hear when it is available. Dark green, gold and cream landing page with large, easy-to-read text and an illustrated board.">
 <meta name="description" content="Who has time to fill a pill box? Scootch is a patent-pending week board from Everyday Ease LLC. Keep your pills in their original bottles and see your week at a glance.">
 <!-- Social and ad-tool previews (Zeely, TikTok, Facebook read these). og-image.jpg is cropped from scootch-kitchen.jpg. -->
 <meta property="og:type" content="product">
@@ -135,6 +135,7 @@
     <nav aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#choose">Choose yours</a>
+      <a href="#build">Build a Kit</a>
       <a href="#faq">FAQ</a>
       <a href="#notify">Get notified</a>
     </nav>
@@ -256,7 +257,7 @@
           <li>Need more room? Add an extra set of 7 tiles with keys for $10, in white, blue or yellow (blue makes a handy night row)</li>
         </ul>
         <div class="price">$25 <span style="font-weight:400">plus shipping</span></div>
-        <a class="btn primary" href="#notify" data-choice="kit">I want the Kit</a>
+        <a class="btn primary" href="#build" data-choice="kit">Build your Kit</a>
       </article>
       <article class="card" id="opt-basic">
         <figure class="mini">
@@ -313,6 +314,35 @@
   </div>
 </section>
 
+
+<section class="band builder" id="build">
+  <div class="wrap">
+    <h2>Build your Kit</h2>
+    <p>Pick a key color for your starter Kit, then add extra day or night tiles if you'd like more room. This is a preview to see what people want. Nothing is ordered and no payment is taken.</p>
+    <div class="bgrid">
+      <div class="bpanel">
+        <h3>1. Starter Kit key color</h3>
+        <p class="hint">Your Kit comes with 7 day tiles, Monday to Sunday.</p>
+        <div class="keys" id="base-keys" role="radiogroup" aria-label="Starter Kit key color"></div>
+        <h3>2. Extra tiles <span class="count" id="extra-count">0 of 10</span></h3>
+        <p class="hint">Add up to 10. Each one gets its own key color.</p>
+        <div class="addrow">
+          <button type="button" class="btn ghost" id="add-day">Add a day tile</button>
+          <button type="button" class="btn ghost" id="add-night">Add a night tile</button>
+        </div>
+        <ol class="extras" id="extras"></ol>
+      </div>
+      <div class="bpanel preview">
+        <h3>Your Kit</h3>
+        <div class="stack" id="stack" aria-hidden="true"></div>
+        <p class="summary" id="summary" role="status" aria-live="polite"></p>
+        <button type="button" class="btn primary" id="build-join">Join the waitlist with this Kit</button>
+        <p class="hint">Extra tiles are a preview. Pricing isn't set yet. Colors on screen are approximate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap split">
     <div>
@@ -359,6 +389,7 @@
       <input type="hidden" name="_subject" value="New Scootch waitlist sign-up">
       <input type="hidden" name="_next" id="signup-next" value="https://everydayeasehq.github.io/scootch/thanks.html">
       <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="kit_build" id="kit-build" value="">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
       <fieldset class="choice">
         <legend>Which one interests you most?</legend>

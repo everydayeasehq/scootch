@@ -120,3 +120,34 @@ figure.illus figcaption{font-size:16px;color:var(--soft);margin-top:10px;text-al
 .signup fieldset.choice label{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 18px;border:2px solid #fbf7f0;border-radius:14px;cursor:pointer;font-size:19px}
 .signup fieldset.choice label:has(input:checked){background:#b8925a;color:#16291d;border-color:#b8925a}
 .signup fieldset.choice input{flex:none;min-height:0;width:22px;height:22px;margin:0;accent-color:#1e3a2a}
+
+/* Kit builder (interest preview) */
+.builder{background:var(--bg)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:24px}
+@media(max-width:880px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.bpanel{background:var(--blue-pale);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.bpanel h3{margin-top:6px}
+.bpanel h3 + .hint{margin-top:-6px}
+.hint{color:var(--soft);font-size:17px}
+.count{font:400 17px "Atkinson Hyperlegible",sans-serif;color:var(--soft);margin-left:6px}
+.keys{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 22px}
+.key{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px 6px 8px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:17px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.key i{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.25);display:block;flex:none}
+.key[aria-checked=true]{border-color:#b8925a;box-shadow:0 0 0 2px #b8925a;font-weight:700}
+.keys.small{margin:8px 0 0;gap:8px}
+.keys.small .key{min-height:44px;padding:4px 12px 4px 6px;font-size:16px}
+.keys.small .key i{width:26px;height:26px}
+.addrow{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.addrow .btn{min-height:50px;font-size:18px;padding:8px 20px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.extras{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.extras li{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.extras .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.extras .rm{min-height:44px;background:none;border:0;color:var(--ink);text-decoration:underline;font:17px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.stack{display:grid;gap:6px;margin:8px 0 16px}
+.tile{display:flex;align-items:center;gap:12px;min-height:40px;padding:6px 12px;border-radius:10px;background:#fff;border:1px solid #d6cbb8;color:#1e3a2a;font:700 16px "Atkinson Hyperlegible",sans-serif}
+.tile.night{background:#14234f;border-color:#14234f;color:#f3eee4}
+.tile .dot{width:20px;height:20px;border-radius:50%;border:2px solid rgba(0,0,0,.3);margin-left:auto;flex:none}
+.tile.night .dot{border-color:rgba(255,255,255,.6)}
+.tile svg{width:20px;height:20px;flex:none}
+.summary{font-weight:700}
