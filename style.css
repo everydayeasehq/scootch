@@ -151,3 +151,11 @@ figure.illus figcaption{font-size:16px;color:var(--soft);margin-top:10px;text-al
 .tile.night .dot{border-color:rgba(255,255,255,.6)}
 .tile svg{width:20px;height:20px;flex:none}
 .summary{font-weight:700}
+.modes{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 22px}
+.mode{min-height:52px;padding:8px 18px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:18px "Atkinson Hyperlegible",sans-serif;cursor:pointer;text-align:left}
+.mode[aria-checked=true]{border-color:#b8925a;box-shadow:0 0 0 2px #b8925a;font-weight:700}
+.extras .tc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tile.set{background:#f1e9db}
+.tile.set.blue{background:#0a2989;border-color:#0a2989;color:#fff}
+.tile.set.yellow{background:#fec600;border-color:#e0b000}
+.empty{color:var(--soft);font-style:italic}

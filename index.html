@@ -318,17 +318,25 @@
 <section class="band builder" id="build">
   <div class="wrap">
     <h2>Build your Kit</h2>
-    <p>Pick a key color for your starter Kit, then add extra day or night tiles if you'd like more room. This is a preview to see what people want. Nothing is ordered and no payment is taken.</p>
+    <p>Start with a Kit, or just get extra tiles for a Kit you already have. Pick key colors and add day or night tiles, one at a time or in a set of 7. This is a preview to see what people want. Nothing is ordered and no payment is taken.</p>
     <div class="bgrid">
       <div class="bpanel">
-        <h3>1. Starter Kit key color</h3>
-        <p class="hint">Your Kit comes with 7 day tiles, Monday to Sunday.</p>
-        <div class="keys" id="base-keys" role="radiogroup" aria-label="Starter Kit key color"></div>
+        <h3>1. What are you building?</h3>
+        <div class="modes" role="radiogroup" aria-label="What are you building">
+          <button type="button" class="mode" role="radio" aria-checked="true" data-mode="kit">A starter Kit, plus extras if I want</button>
+          <button type="button" class="mode" role="radio" aria-checked="false" data-mode="extras">Extra tiles only, for a Kit I have</button>
+        </div>
+        <div id="base-wrap">
+          <h3>Starter Kit key color</h3>
+          <p class="hint">Your Kit comes with 7 day tiles, Monday to Sunday. $25.</p>
+          <div class="keys" id="base-keys" role="radiogroup" aria-label="Starter Kit key color"></div>
+        </div>
         <h3>2. Extra tiles <span class="count" id="extra-count">0 of 10</span></h3>
-        <p class="hint">Add up to 10. Each one gets its own key color.</p>
+        <p class="hint">Add up to 10 single tiles or sets. Each one gets its own key color.</p>
         <div class="addrow">
           <button type="button" class="btn ghost" id="add-day">Add a day tile</button>
           <button type="button" class="btn ghost" id="add-night">Add a night tile</button>
+          <button type="button" class="btn ghost" id="add-set">Add a set of 7 ($10)</button>
         </div>
         <ol class="extras" id="extras"></ol>
       </div>
@@ -336,8 +344,8 @@
         <h3>Your Kit</h3>
         <div class="stack" id="stack" aria-hidden="true"></div>
         <p class="summary" id="summary" role="status" aria-live="polite"></p>
-        <button type="button" class="btn primary" id="build-join">Join the waitlist with this Kit</button>
-        <p class="hint">Extra tiles are a preview. Pricing isn't set yet. Colors on screen are approximate.</p>
+        <button type="button" class="btn primary" id="build-join">Join the waitlist with this build</button>
+        <p class="hint">Single extra tiles are a preview, and their price isn't set yet. Colors on screen are approximate.</p>
       </div>
     </div>
   </div>
@@ -396,6 +404,7 @@
         <label><input type="radio" name="interest" value="Kit (mix and match tiles)" data-choice="kit" required> Kit</label>
         <label><input type="radio" name="interest" value="Basic board (2 bottles a day)" data-choice="basic"> Basic board</label>
         <label><input type="radio" name="interest" value="Wide board (4 bottles a day)" data-choice="wide"> Wide board</label>
+        <label><input type="radio" name="interest" value="Extra tiles only (no Kit)" data-choice="extras"> Extra tiles only</label>
         <label><input type="radio" name="interest" value="Not sure yet" data-choice="unsure"> Not sure yet</label>
       </fieldset>
       <label class="sr" for="signup-email">Email address</label>
