@@ -19,16 +19,43 @@
   form.querySelectorAll('input[name="interest"]').forEach(r =>
     r.addEventListener('change', () => pick(r.dataset.choice)));
 
-  form.addEventListener('submit', e => {
+  // Sends through FormSubmit's AJAX endpoint, so the page never hangs on a slow redirect:
+  // the visitor always gets a message, and a stuck request gives up after 20 seconds.
+  const btn = form.querySelector('button[type="submit"]');
+  const say = t => { msg.textContent = t; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
     const chosen = form.querySelector('input[name="interest"]:checked');
-    if (!chosen) { e.preventDefault(); msg.textContent = 'Please pick which Scootch interests you.'; form.querySelector('input[name="interest"]').focus(); return; }
+    if (!chosen) { say('Please pick which Scootch interests you.'); form.querySelector('input[name="interest"]').focus(); return; }
     const ok = email.value.trim() && email.checkValidity();
-    if (!ok) { e.preventDefault(); msg.textContent = 'Please enter a valid email address.'; email.focus(); return; }
+    if (!ok) { say('Please enter a valid email address.'); email.focus(); return; }
+    const build = document.getElementById('kit-build');
+    if (build && chosen.dataset.choice !== 'kit' && chosen.dataset.choice !== 'extras') build.value = '';
     if (!live) {
-      e.preventDefault();
-      msg.textContent = 'Thanks! (Preview only: nothing was sent.)';
+      say('Thanks! (Preview only: nothing was sent.)');
       form.reset();
       document.querySelectorAll('.card').forEach(c => c.classList.remove('picked'));
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form));
+    if (data._honey) { location.href = 'thanks.html'; return; }
+    delete data._honey; delete data._next;
+    btn.disabled = true; btn.textContent = 'Sending...'; say('');
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 20000);
+    try {
+      const r = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(data), signal: ctrl.signal
+      });
+      const res = await r.json().catch(() => ({}));
+      if (r.ok && String(res.success) === 'true') { location.href = 'thanks.html'; return; }
+      say(/activat/i.test(res.message || '')
+        ? "Thanks! Our sign-up list is still being switched on. Please try again soon, or email everydayeasehq@outlook.com."
+        : "Sorry, that didn't go through. Please try again, or email us at everydayeasehq@outlook.com.");
+    } catch (err) {
+      say("Sorry, that didn't go through. Please try again, or email us at everydayeasehq@outlook.com.");
+    } finally {
+      clearTimeout(timer); btn.disabled = false; btn.textContent = 'Notify me';
     }
   });
 }
