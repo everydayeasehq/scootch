@@ -42,28 +42,27 @@
     {id:'blue', name:'Blue', hex:'#0a2989'},
     {id:'sunflower-yellow', name:'Sunflower Yellow', hex:'#fec600'}
   ];
-  const TILES = [{id:'white', name:'White'}, {id:'blue', name:'Blue'}, {id:'yellow', name:'Yellow'}];
   const MAX = 10, DAYS = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
   const state = {mode:'kit', base:'jade-white', extras:[]};
   const $ = id => document.getElementById(id);
   const col = id => COLORS.find(c => c.id === id);
-  const label = x => x.type === 'day' ? 'Extra day tile' : x.type === 'night' ? 'Night tile' : 'Set of 7 tiles ($10)';
   const sun = '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.5" fill="#e0a100"/><g stroke="#e0a100" stroke-width="2" stroke-linecap="round"><path d="M10 1v2.5M10 16.5V19M1 10h2.5M16.5 10H19M3.6 3.6l1.8 1.8M14.6 14.6l1.8 1.8M3.6 16.4l1.8-1.8M14.6 5.4l1.8-1.8"/></g></svg>';
   const moon = '<svg viewBox="0 0 20 20"><path d="M13.5 2.5a7.5 7.5 0 1 0 4 12.6A6.5 6.5 0 0 1 13.5 2.5z" fill="#f3eee4"/></svg>';
   const track = (path, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path, title, event:true}); } catch (e) {} };
   const chips = (sel, small) => COLORS.map(c =>
     '<button type="button" class="key" role="radio" aria-checked="' + (c.id === sel) + '" data-key="' + c.id + '"><i style="background:' + c.hex + '"></i>' + c.name + '</button>').join('');
-  const tileChips = sel => TILES.map(t =>
-    '<button type="button" class="key" role="radio" aria-checked="' + (t.id === sel) + '" data-tile="' + t.id + '">' + t.name + ' tiles</button>').join('');
+
+  const xkey = hex => '<svg viewBox="0 0 24 24"><path d="M5 3l7 6 7-6 2 2-6 7 6 7-2 2-7-6-7 6-2-2 6-7-6-7z" fill="' + hex + '" stroke="#1e3a2a" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+  let fresh = -1;
 
   const describe = () => {
     const n = t => state.extras.filter(x => x.type === t).length;
     const pl = (k, one, many) => k ? k + ' ' + (k > 1 ? many : one) : '';
-    const parts = [pl(n('day'), 'extra day tile', 'extra day tiles'), pl(n('night'), 'night tile', 'night tiles'), pl(n('set'), 'set of 7', 'sets of 7')].filter(Boolean);
+    const parts = [pl(n('day'), 'set of 7 day tiles', 'sets of 7 day tiles'), pl(n('night'), 'set of 7 night tiles', 'sets of 7 night tiles')].filter(Boolean);
     let t = state.mode === 'kit' ? 'Starter Kit with ' + col(state.base).name + ' keys' : 'Extra tiles only (no Kit)';
     if (parts.length) {
-      t += (state.mode === 'kit' ? ', plus ' : ': ') + parts.join(', ');
-      t += ' (' + state.extras.map((x, i) => (i + 1) + '. ' + label(x) + ', ' + col(x.key).name + ' keys' + (x.type === 'set' ? ', ' + x.tile + ' tiles' : '')).join('; ') + ')';
+      t += (state.mode === 'kit' ? ', plus ' : ': ') + parts.join(' and ');
+      t += ' (' + state.extras.map((x, i) => (i + 1) + '. ' + (x.type === 'day' ? 'Day' : 'Night') + ' set, ' + col(x.key).name + ' keys').join('; ') + ')';
     } else if (state.mode === 'extras') t += ': nothing added yet';
     return t + '.';
   };
@@ -73,17 +72,26 @@
     $('base-wrap').hidden = state.mode !== 'kit';
     $('base-keys').innerHTML = chips(state.base);
     $('extras').innerHTML = state.extras.map((x, i) =>
-      '<li data-i="' + i + '"><div class="top"><strong>' + (i + 1) + '. ' + label(x) + '</strong>' +
+      '<li data-i="' + i + '"><div class="top"><strong>' + (i + 1) + '. ' + (x.type === 'day' ? 'Set of 7 day tiles' : 'Set of 7 night tiles') + '</strong>' +
       '<button type="button" class="rm" data-rm="' + i + '">Remove</button></div>' +
-      (x.type === 'set' ? '<span class="hint">Tile color</span><div class="keys small" role="radiogroup">' + tileChips(x.tile) + '</div>' : '') +
       '<span class="hint">Key color</span><div class="keys small" role="radiogroup">' + chips(x.key) + '</div></li>').join('');
-    const kitRows = state.mode === 'kit' ? DAYS.map(d => '<div class="tile">' + d + '<span class="dot" style="background:' + col(state.base).hex + '"></span></div>').join('') : '';
-    const extraRows = state.extras.map(x => x.type === 'set'
-      ? '<div class="tile set ' + x.tile + '">Set of 7 extra tiles<span class="dot" style="background:' + col(x.key).hex + '"></span></div>'
-      : '<div class="tile ' + x.type + '">' + (x.type === 'day' ? sun + 'Day' : moon + 'Night') + '<span class="dot" style="background:' + col(x.key).hex + '"></span></div>').join('');
-    $('stack').innerHTML = kitRows + extraRows || '<p class="empty">Add a tile or a set to see it here.</p>';
+    // Columns: day labels, then (Kit) key + starter tiles, then key + tiles for each set.
+    const col7 = (head, cell, cls) => '<div class="hd' + (cls ? ' ' + cls : '') + '">' + head + '</div>' + DAYS.map(d => cell(d).replace('class="', 'class="' + (cls ? cls + ' ' : ''))).join('');
+    let h = col7('', d => '<div class="lbl' + (state.mode === 'kit' ? '' : ' ghost') + '">' + d + '</div>');
+    if (state.mode === 'kit') {
+      h += col7('', () => '<div class="k">' + xkey(col(state.base).hex) + '</div>');
+      h += col7('Kit', () => '<div class="t"></div>');
+    }
+    state.extras.forEach((x, i) => {
+      const cls = i === fresh ? 'new' : '';
+      h += col7('', () => '<div class="k">' + xkey(col(x.key).hex) + '</div>', cls);
+      h += col7((x.type === 'day' ? 'Day set ' : 'Night set ') + (i + 1), () => '<div class="t ' + x.type + '">' + (x.type === 'day' ? sun : moon) + '</div>', cls);
+    });
+    $('stack').innerHTML = h;
+    if (fresh >= 0) { const w = $('stack').parentElement; w.scrollLeft = w.scrollWidth; }
+    fresh = -1;
     $('extra-count').textContent = state.extras.length + ' of ' + MAX;
-    ['add-day', 'add-night', 'add-set'].forEach(id => $(id).disabled = state.extras.length >= MAX);
+    ['add-day', 'add-night'].forEach(id => $(id).disabled = state.extras.length >= MAX);
     $('summary').textContent = describe();
   };
 
@@ -100,21 +108,20 @@
     if (rm) { state.extras.splice(+rm.dataset.rm, 1); render(); return; }
     const li = e.target.closest('li'); if (!li) return;
     const x = state.extras[+li.dataset.i];
-    const k = e.target.closest('[data-key]'), t = e.target.closest('[data-tile]');
-    if (k) x.key = k.dataset.key; else if (t) x.tile = t.dataset.tile; else return;
+    const k = e.target.closest('[data-key]'); if (!k) return;
+    x.key = k.dataset.key;
     render();
   });
   const add = type => {
     if (state.extras.length >= MAX) return;
-    const x = {type, key: state.mode === 'kit' ? state.base : 'jade-white'};
-    if (type === 'set') x.tile = 'white';
-    state.extras.push(x); render(); track('kit-add-' + type + (state.mode === 'extras' ? '-no-kit' : ''), 'Builder added ' + type);
+    state.extras.push({type, key: state.mode === 'kit' ? state.base : 'jade-white'});
+    fresh = state.extras.length - 1;
+    render(); track('kit-add-' + type + '-set' + (state.mode === 'extras' ? '-no-kit' : ''), 'Builder added a ' + type + ' set');
   };
   $('add-day').addEventListener('click', () => add('day'));
   $('add-night').addEventListener('click', () => add('night'));
-  $('add-set').addEventListener('click', () => add('set'));
 
-  const counts = () => ['day', 'night', 'set'].map(t => t + '-' + state.extras.filter(x => x.type === t).length).join('/');
+  const counts = () => ['day', 'night'].map(t => t + '-sets-' + state.extras.filter(x => x.type === t).length).join('/');
   $('build-join').addEventListener('click', () => {
     $('kit-build').value = describe();
     const r = document.querySelector('input[name="interest"][data-choice="' + (state.mode === 'kit' ? 'kit' : 'extras') + '"]');

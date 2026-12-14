@@ -159,3 +159,18 @@ figure.illus figcaption{font-size:16px;color:var(--soft);margin-top:10px;text-al
 .tile.set.blue{background:#0a2989;border-color:#0a2989;color:#fff}
 .tile.set.yellow{background:#fec600;border-color:#e0b000}
 .empty{color:var(--soft);font-style:italic}
+/* Kit preview grid: day labels down the side, each set adds a column of 7 */
+.gridwrap{overflow-x:auto;margin:8px 0 16px;padding-bottom:6px}
+.kgrid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,auto);gap:5px 0;align-items:center;justify-content:start;width:max-content}
+.kgrid .hd{font:700 14px "Atkinson Hyperlegible",sans-serif;color:var(--soft);text-align:center;padding:0 4px 2px;white-space:nowrap}
+.kgrid .lbl{min-width:58px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#fff;border:1px solid #d6cbb8;color:#1e3a2a;font:700 15px "Atkinson Hyperlegible",sans-serif}
+.kgrid .lbl.ghost{opacity:.5}
+.kgrid .t{width:62px;height:36px;border-radius:8px;background:#fff;border:1px solid #d6cbb8;display:flex;align-items:center;justify-content:center}
+.kgrid .t.night{background:#14234f;border-color:#14234f}
+.kgrid .t svg{width:18px;height:18px}
+.kgrid .k{width:26px;height:36px;display:flex;align-items:center;justify-content:center}
+.kgrid .k svg{width:22px;height:22px}
+.kgrid .new{animation:pop .45s ease-out both}
+.kgrid .new:nth-of-type(7n+2){animation-delay:.04s}
+@keyframes pop{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.kgrid .new{animation:none}}

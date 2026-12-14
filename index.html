@@ -318,7 +318,7 @@
 <section class="band builder" id="build">
   <div class="wrap">
     <h2>Build your Kit</h2>
-    <p>Start with a Kit, or just get extra tiles for a Kit you already have. Pick key colors and add day or night tiles, one at a time or in a set of 7. This is a preview to see what people want. Nothing is ordered and no payment is taken.</p>
+    <p>Start with a Kit, or just get extra tiles for a Kit you already have. Pick key colors and add sets of 7 day or night tiles. This is a preview to see what people want. Nothing is ordered and no payment is taken.</p>
     <div class="bgrid">
       <div class="bpanel">
         <h3>1. What are you building?</h3>
@@ -331,21 +331,20 @@
           <p class="hint">Your Kit comes with 7 day tiles, Monday to Sunday. $25.</p>
           <div class="keys" id="base-keys" role="radiogroup" aria-label="Starter Kit key color"></div>
         </div>
-        <h3>2. Extra tiles <span class="count" id="extra-count">0 of 10</span></h3>
-        <p class="hint">Add up to 10 single tiles or sets. Each one gets its own key color.</p>
+        <h3>2. Extra sets <span class="count" id="extra-count">0 of 10</span></h3>
+        <p class="hint">Each set adds 7 tiles, one for each day, beside your Kit. Add up to 10 sets, each with its own key color. $10 a set.</p>
         <div class="addrow">
-          <button type="button" class="btn ghost" id="add-day">Add a day tile</button>
-          <button type="button" class="btn ghost" id="add-night">Add a night tile</button>
-          <button type="button" class="btn ghost" id="add-set">Add a set of 7 ($10)</button>
+          <button type="button" class="btn ghost" id="add-day">Add 7 day tiles</button>
+          <button type="button" class="btn ghost" id="add-night">Add 7 night tiles</button>
         </div>
         <ol class="extras" id="extras"></ol>
       </div>
       <div class="bpanel preview">
         <h3>Your Kit</h3>
-        <div class="stack" id="stack" aria-hidden="true"></div>
+        <div class="gridwrap"><div class="kgrid" id="stack" aria-hidden="true"></div></div>
         <p class="summary" id="summary" role="status" aria-live="polite"></p>
         <button type="button" class="btn primary" id="build-join">Join the waitlist with this build</button>
-        <p class="hint">Single extra tiles are a preview, and their price isn't set yet. Colors on screen are approximate.</p>
+        <p class="hint">Colors on screen are approximate.</p>
       </div>
     </div>
   </div>
