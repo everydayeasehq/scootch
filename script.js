@@ -34,58 +34,69 @@
 }
 
 {
-  // Kit builder: an interest preview. Choices go into the waitlist email and to GoatCounter as events.
+  // Kit builder: an interest preview, hidden until a visitor asks to build a Kit.
+  // Choices go into the waitlist email (kit_build) and to GoatCounter as events.
   const COLORS = [
-    {id:'jade-white', name:'Jade White', hex:'#f6f6f2'},
+    {id:'jade-white', name:'White', hex:'#f6f6f2'},
     {id:'black', name:'Black', hex:'#1c1c1c'},
     {id:'red', name:'Red', hex:'#c8262f'},
     {id:'blue', name:'Blue', hex:'#0a2989'},
-    {id:'sunflower-yellow', name:'Sunflower Yellow', hex:'#fec600'}
+    {id:'sunflower-yellow', name:'Yellow', hex:'#fec600'}
   ];
   const MAX = 10, DAYS = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
   const state = {mode:'kit', base:'jade-white', extras:[]};
   const $ = id => document.getElementById(id);
   const col = id => COLORS.find(c => c.id === id);
-  const sun = '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.5" fill="#e0a100"/><g stroke="#e0a100" stroke-width="2" stroke-linecap="round"><path d="M10 1v2.5M10 16.5V19M1 10h2.5M16.5 10H19M3.6 3.6l1.8 1.8M14.6 14.6l1.8 1.8M3.6 16.4l1.8-1.8M14.6 5.4l1.8-1.8"/></g></svg>';
-  const moon = '<svg viewBox="0 0 20 20"><path d="M13.5 2.5a7.5 7.5 0 1 0 4 12.6A6.5 6.5 0 0 1 13.5 2.5z" fill="#f3eee4"/></svg>';
+  const setName = t => t === 'day' ? 'Day tile set (white)' : 'Night tile set (blue)';
   const track = (path, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path, title, event:true}); } catch (e) {} };
-  const chips = (sel, small) => COLORS.map(c =>
+  const chips = sel => COLORS.map(c =>
     '<button type="button" class="key" role="radio" aria-checked="' + (c.id === sel) + '" data-key="' + c.id + '"><i style="background:' + c.hex + '"></i>' + c.name + '</button>').join('');
-
   const xkey = hex => '<svg viewBox="0 0 24 24"><path d="M5 3l7 6 7-6 2 2-6 7 6 7-2 2-7-6-7 6-2-2 6-7-6-7z" fill="' + hex + '" stroke="#1e3a2a" stroke-width="1.2" stroke-linejoin="round"/></svg>';
   let fresh = -1;
+
+  // Show the builder only when asked for.
+  const open = () => {
+    const sec = $('build'); if (!sec.hidden) return;
+    sec.hidden = false; track('kit-builder-open', 'Opened Kit builder');
+  };
+  document.querySelectorAll('a[href="#build"]').forEach(a => a.addEventListener('click', open));
+  if (location.hash === '#build') open();
+  window.addEventListener('hashchange', () => { if (location.hash === '#build') { open(); $('build').scrollIntoView(); } });
 
   const describe = () => {
     const n = t => state.extras.filter(x => x.type === t).length;
     const pl = (k, one, many) => k ? k + ' ' + (k > 1 ? many : one) : '';
-    const parts = [pl(n('day'), 'set of 7 day tiles', 'sets of 7 day tiles'), pl(n('night'), 'set of 7 night tiles', 'sets of 7 night tiles')].filter(Boolean);
-    let t = state.mode === 'kit' ? 'Starter Kit with ' + col(state.base).name + ' keys' : 'Extra tiles only (no Kit)';
+    const parts = [pl(n('day'), 'white day tile set', 'white day tile sets'), pl(n('night'), 'blue night tile set', 'blue night tile sets')].filter(Boolean);
+    let t = state.mode === 'kit' ? 'Standard Kit with ' + col(state.base).name.toLowerCase() + ' keys' : 'Tile sets only (no Kit)';
     if (parts.length) {
       t += (state.mode === 'kit' ? ', plus ' : ': ') + parts.join(' and ');
-      t += ' (' + state.extras.map((x, i) => (i + 1) + '. ' + (x.type === 'day' ? 'Day' : 'Night') + ' set, ' + col(x.key).name + ' keys').join('; ') + ')';
+      t += ' (' + state.extras.map((x, i) => (i + 1) + '. ' + (x.type === 'day' ? 'white' : 'blue') + ' tiles, ' + col(x.key).name.toLowerCase() + ' keys').join('; ') + ')';
     } else if (state.mode === 'extras') t += ': nothing added yet';
     return t + '.';
   };
 
   const render = () => {
+    const kit = state.mode === 'kit';
     document.querySelectorAll('.mode').forEach(b => b.setAttribute('aria-checked', b.dataset.mode === state.mode));
-    $('base-wrap').hidden = state.mode !== 'kit';
+    $('base-wrap').hidden = !kit;
+    $('extras-intro').hidden = kit;
+    $('preview-h').textContent = kit ? 'Your Kit' : 'Your tile sets';
     $('base-keys').innerHTML = chips(state.base);
     $('extras').innerHTML = state.extras.map((x, i) =>
-      '<li data-i="' + i + '"><div class="top"><strong>' + (i + 1) + '. ' + (x.type === 'day' ? 'Set of 7 day tiles' : 'Set of 7 night tiles') + '</strong>' +
+      '<li data-i="' + i + '"><div class="top"><strong>' + (i + 1) + '. ' + setName(x.type) + '</strong>' +
       '<button type="button" class="rm" data-rm="' + i + '">Remove</button></div>' +
       '<span class="hint">Key color</span><div class="keys small" role="radiogroup">' + chips(x.key) + '</div></li>').join('');
-    // Columns: day labels, then (Kit) key + starter tiles, then key + tiles for each set.
+    // Columns: day labels, then key + Kit tiles, then key + tiles for each set.
     const col7 = (head, cell, cls) => '<div class="hd' + (cls ? ' ' + cls : '') + '">' + head + '</div>' + DAYS.map(d => cell(d).replace('class="', 'class="' + (cls ? cls + ' ' : ''))).join('');
-    let h = col7('', d => '<div class="lbl' + (state.mode === 'kit' ? '' : ' ghost') + '">' + d + '</div>');
-    if (state.mode === 'kit') {
+    let h = col7('', d => '<div class="lbl">' + d + '</div>');
+    if (kit) {
       h += col7('', () => '<div class="k">' + xkey(col(state.base).hex) + '</div>');
       h += col7('Kit', () => '<div class="t"></div>');
     }
     state.extras.forEach((x, i) => {
       const cls = i === fresh ? 'new' : '';
       h += col7('', () => '<div class="k">' + xkey(col(x.key).hex) + '</div>', cls);
-      h += col7((x.type === 'day' ? 'Day set ' : 'Night set ') + (i + 1), () => '<div class="t ' + x.type + '">' + (x.type === 'day' ? sun : moon) + '</div>', cls);
+      h += col7('Set ' + (i + 1), () => '<div class="t ' + x.type + '"></div>', cls);
     });
     $('stack').innerHTML = h;
     if (fresh >= 0) { const w = $('stack').parentElement; w.scrollLeft = w.scrollWidth; }
@@ -106,15 +117,13 @@
   $('extras').addEventListener('click', e => {
     const rm = e.target.closest('[data-rm]');
     if (rm) { state.extras.splice(+rm.dataset.rm, 1); render(); return; }
-    const li = e.target.closest('li'); if (!li) return;
-    const x = state.extras[+li.dataset.i];
     const k = e.target.closest('[data-key]'); if (!k) return;
-    x.key = k.dataset.key;
-    render();
+    const x = state.extras[+k.closest('li').dataset.i];
+    x.key = k.dataset.key; render(); track('kit-set-key-' + x.type + '-' + x.key, 'Set key color');
   });
   const add = type => {
     if (state.extras.length >= MAX) return;
-    state.extras.push({type, key: state.mode === 'kit' ? state.base : 'jade-white'});
+    state.extras.push({type, key: 'jade-white'});
     fresh = state.extras.length - 1;
     render(); track('kit-add-' + type + '-set' + (state.mode === 'extras' ? '-no-kit' : ''), 'Builder added a ' + type + ' set');
   };
@@ -127,15 +136,15 @@
     const r = document.querySelector('input[name="interest"][data-choice="' + (state.mode === 'kit' ? 'kit' : 'extras') + '"]');
     if (r) { r.checked = true; r.dispatchEvent(new Event('change')); }
     track('kit-build-join/' + (state.mode === 'kit' ? state.base : 'no-kit') + '/' + counts(), 'Build sent to waitlist');
-    document.getElementById('notify').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-    setTimeout(() => document.getElementById('signup-email').focus({preventScroll:true}), 400);
+    $('notify').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    setTimeout(() => $('signup-email').focus({preventScroll:true}), 400);
   });
 
   // Count the final build once per sign-up, so demand can be read from completed waitlist entries.
-  document.getElementById('signup-form').addEventListener('submit', () => {
+  $('signup-form').addEventListener('submit', () => {
     const c = document.querySelector('input[name="interest"]:checked');
     if (!c || (c.dataset.choice !== 'kit' && c.dataset.choice !== 'extras')) $('kit-build').value = '';
-    const em = document.getElementById('signup-email');
+    const em = $('signup-email');
     if (!em.value.trim() || !em.checkValidity()) return;
     if ($('kit-build').value) track('waitlist-build/' + (state.mode === 'kit' ? state.base : 'no-kit') + '/' + counts(), 'Waitlist sign-up with a build');
   });

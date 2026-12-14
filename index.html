@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scootch by Everyday Ease</title>
-<meta name="claude:search" content="Draft one-page website for Scootch, a patent-pending pill-bottle organizer week board from Everyday Ease LLC. Visitors read how it works, compare the Kit, Basic and Wide options, build a Kit by picking key colors and extra day or night tiles, read the FAQ and join an email list to hear when it is available. Dark green, gold and cream landing page with large, easy-to-read text and an illustrated board.">
+<meta name="claude:search" content="Draft one-page website for Scootch, a patent-pending pill-bottle organizer week board from Everyday Ease LLC. Visitors read how it works, compare the Kit, Basic and Wide options, open a Kit builder to pick key colors and add white or blue tile sets, read the FAQ and join an email list to hear when it is available. Dark green, gold and cream landing page with large, easy-to-read text and an illustrated board.">
 <meta name="description" content="Who has time to fill a pill box? Scootch is a patent-pending week board from Everyday Ease LLC. Keep your pills in their original bottles and see your week at a glance.">
 <!-- Social and ad-tool previews (Zeely, TikTok, Facebook read these). og-image.jpg is cropped from scootch-kitchen.jpg. -->
 <meta property="og:type" content="product">
@@ -42,7 +42,7 @@
    "@type": "Product",
    "name": "Scootch Kit mix-and-match tiles",
    "sku": "SCOOTCH-KIT",
-   "description": "Scootch is a patent-pending pill bottle organizer from Everyday Ease LLC. The Kit has day labels for Monday to Sunday, one tile for each day and keys to snap them together. Keep your pills in their original bottles, line them up on today's row, and move each one to tomorrow's row after you take it. Add-on sets of 7 more tiles are $10. Colors: white, blue or yellow.",
+   "description": "Scootch is a patent-pending pill bottle organizer from Everyday Ease LLC. The Kit has day labels for Monday to Sunday, one tile for each day and keys to snap them together. Keep your pills in their original bottles, line them up on today's row, and move each one to tomorrow's row after you take it. Add-on sets of 7 white or blue tiles are $10, with keys in a choice of colors.",
    "image": [
     "https://everydayeasehq.github.io/scootch/og-image.jpg"
    ],
@@ -254,7 +254,7 @@
         <div class="holds">Mix and match</div>
         <ul>
           <li>Day labels for Monday to Sunday, one tile for each day, and the keys to snap them together</li>
-          <li>Need more room? Add an extra set of 7 tiles with keys for $10, in white, blue or yellow (blue makes a handy night row)</li>
+          <li>Need more room? Add a set of 7 white day tiles or blue night tiles, with keys in your choice of color, for $10</li>
         </ul>
         <div class="price">$25 <span style="font-weight:400">plus shipping</span></div>
         <a class="btn primary" href="#build" data-choice="kit">Build your Kit</a>
@@ -310,40 +310,42 @@
         <a class="btn primary" href="#notify" data-choice="wide">I want the Wide</a>
       </article>
     </div>
-    <p class="small-note">Colors: white, blue or yellow.</p>
+    <p class="small-note">Boards come in white, blue or yellow. Kit tiles come in white, with white or blue add-on sets.</p>
   </div>
 </section>
 
 
-<section class="band builder" id="build">
+<section class="band builder" id="build" hidden>
   <div class="wrap">
     <h2>Build your Kit</h2>
-    <p>Start with a Kit, or just get extra tiles for a Kit you already have. Pick key colors and add sets of 7 day or night tiles. This is a preview to see what people want. Nothing is ordered and no payment is taken.</p>
+    <p>This is a preview to see what people want. Nothing is ordered and no payment is taken.</p>
+    <div class="modes" role="radiogroup" aria-label="What would you like">
+      <button type="button" class="mode" role="radio" aria-checked="true" data-mode="kit">Standard Kit</button>
+      <button type="button" class="mode" role="radio" aria-checked="false" data-mode="extras">Tile sets only</button>
+    </div>
     <div class="bgrid">
       <div class="bpanel">
-        <h3>1. What are you building?</h3>
-        <div class="modes" role="radiogroup" aria-label="What are you building">
-          <button type="button" class="mode" role="radio" aria-checked="true" data-mode="kit">A starter Kit, plus extras if I want</button>
-          <button type="button" class="mode" role="radio" aria-checked="false" data-mode="extras">Extra tiles only, for a Kit I have</button>
-        </div>
         <div id="base-wrap">
-          <h3>Starter Kit key color</h3>
-          <p class="hint">Your Kit comes with 7 day tiles, Monday to Sunday. $25.</p>
-          <div class="keys" id="base-keys" role="radiogroup" aria-label="Starter Kit key color"></div>
+          <h3>Standard Kit, $25</h3>
+          <p class="hint">7 white tiles, Monday to Sunday, with white keys. You can pick a different key color.</p>
+          <div class="keys" id="base-keys" role="radiogroup" aria-label="Kit key color"></div>
         </div>
-        <h3>2. Extra sets <span class="count" id="extra-count">0 of 10</span></h3>
-        <p class="hint">Each set adds 7 tiles, one for each day, beside your Kit. Add up to 10 sets, each with its own key color. $10 a set.</p>
+        <div id="extras-intro" hidden>
+          <h3>Tile sets for a Kit you already have</h3>
+        </div>
+        <h3 class="sets-h">Add a tile set <span class="count" id="extra-count">0 of 10</span></h3>
+        <p class="hint">Each set is 7 tiles, one for each day, with keys in the color you pick. $10 a set.</p>
         <div class="addrow">
-          <button type="button" class="btn ghost" id="add-day">Add 7 day tiles</button>
-          <button type="button" class="btn ghost" id="add-night">Add 7 night tiles</button>
+          <button type="button" class="btn ghost" id="add-day">Add day tile set (white)</button>
+          <button type="button" class="btn ghost" id="add-night">Add night tile set (blue)</button>
         </div>
         <ol class="extras" id="extras"></ol>
       </div>
       <div class="bpanel preview">
-        <h3>Your Kit</h3>
+        <h3 id="preview-h">Your Kit</h3>
         <div class="gridwrap"><div class="kgrid" id="stack" aria-hidden="true"></div></div>
         <p class="summary" id="summary" role="status" aria-live="polite"></p>
-        <button type="button" class="btn primary" id="build-join">Join the waitlist with this build</button>
+        <button type="button" class="btn primary" id="build-join">Join the waitlist with this</button>
         <p class="hint">Colors on screen are approximate.</p>
       </div>
     </div>
@@ -365,7 +367,7 @@
       <h2>What's in the box</h2>
       <ul class="list">
         <li><strong>Kit:</strong> 7 day labels, 7 tiles (one per day), keys and a quick-start card</li>
-        <li><strong>Add-on set ($10):</strong> 7 more tiles and keys, in the color you pick</li>
+        <li><strong>Add-on set ($10):</strong> 7 white or blue tiles and keys, in the key color you pick</li>
         <li><strong>Basic or Wide board:</strong> one week board in two pieces and a quick-start card</li>
       </ul>
       <h3 style="margin-top:28px">Colors</h3>
