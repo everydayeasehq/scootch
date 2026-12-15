@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Scootch by Everyday Ease</title>
+  <script>
+    // Some apps (for example Instagram's bio link) encode "#" as "%23",
+    // which turns /scootch/#how into a missing page. Send those visitors
+    // to the right section; send anything else under /scootch/ home.
+    (function () {
+      var base = '/scootch/';
+      var path = window.location.pathname;
+      var rest = path.indexOf(base) === 0 ? path.slice(base.length) : '';
+      var decoded = rest;
+      try { decoded = decodeURIComponent(rest); } catch (e) {}
+      var hash = decoded.indexOf('#') !== -1 ? decoded.slice(decoded.indexOf('#')) : '';
+      window.location.replace(base + window.location.search + (hash || window.location.hash));
+    })();
+  </script>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #fbf7f0; color: #1e3a2a;
+           display: flex; min-height: 100vh; align-items: center; justify-content: center; text-align: center; }
+    a { color: #1e3a2a; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <p>Taking you to <a href="/scootch/">Scootch by Everyday Ease</a>…</p>
+</body>
+</html>
