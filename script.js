@@ -8,6 +8,18 @@
   const next = document.getElementById('signup-next');
   if (live && next) next.value = new URL('thanks.html', location.href).href;
 
+  // Remember where a visitor came from (ad links carry ?utm_source=...&utm_campaign=...&utm_content=...),
+  // so each waitlist email says which ad brought the sign-up. Kept for this browser tab only.
+  const SRC_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ref'];
+  const qs = new URLSearchParams(location.search);
+  let source = SRC_KEYS.filter(k => qs.get(k)).map(k => k + '=' + qs.get(k).slice(0, 60)).join('; ');
+  try {
+    if (source) sessionStorage.setItem('scootch-source', source);
+    else source = sessionStorage.getItem('scootch-source') || '';
+  } catch (e) {}
+  if (!source && document.referrer && !document.referrer.startsWith(location.origin)) source = 'referrer=' + new URL(document.referrer).hostname;
+  document.getElementById('signup-source').value = source || 'direct';
+
   // "I want the ..." buttons pre-pick that option in the sign-up form.
   const pick = choice => {
     const radio = form.querySelector(`input[name="interest"][data-choice="${choice}"]`);
@@ -48,7 +60,10 @@
         body: JSON.stringify(data), signal: ctrl.signal
       });
       const res = await r.json().catch(() => ({}));
-      if (r.ok && String(res.success) === 'true') { location.href = 'thanks.html'; return; }
+      if (r.ok && String(res.success) === 'true') {
+        try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path: 'waitlist-signup/' + (qs.get('utm_content') || sessionStorage.getItem('scootch-source') || 'direct').replace(/[^\w=;.-]+/g, '-').slice(0, 80), title: 'Waitlist sign-up', event: true}); } catch (e) {}
+        setTimeout(() => { location.href = 'thanks.html'; }, 300); return;
+      }
       say(/activat/i.test(res.message || '')
         ? "Thanks! Our sign-up list is still being switched on. Please try again soon, or email everydayeasehq@outlook.com."
         : "Sorry, that didn't go through. Please try again, or email us at everydayeasehq@outlook.com.");

@@ -177,3 +177,13 @@ figure.illus figcaption{font-size:16px;color:var(--soft);margin-top:10px;text-al
 #build[hidden]{display:none}
 .builder .modes{margin:8px 0 18px}
 .sets-h{margin-top:22px}
+
+/* Phones (most ad visitors): short header, headline and button before the photo. */
+@media(max-width:820px){
+  header.nav{padding:8px 18px}
+  header.nav nav a:not([href="#notify"]){display:none}
+  header.nav nav{margin-left:auto}
+  header.nav nav a[href="#notify"]{background:#1e3a2a;color:#fbf7f0;border-radius:999px;padding:8px 16px;font-weight:700}
+  .hero figure{order:0}
+  .hero .photo{max-height:46vh;object-fit:cover}
+}
