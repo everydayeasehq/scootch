@@ -192,3 +192,14 @@
   });
   render();
 }
+
+// Count plays and unmutes of the how-it-works video
+(() => {
+  const v = document.querySelector('.hero-video');
+  if (!v) return;
+  const ev = (path, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path, title, event:true}); } catch (e) {} };
+  let unmuted = false;
+  v.addEventListener('volumechange', () => { if (!v.muted && !unmuted) { unmuted = true; ev('video-unmute', 'How-it-works video: sound on'); } });
+  let tapped = false;
+  v.addEventListener('click', () => { if (!tapped) { tapped = true; ev('video-tap', 'How-it-works video: tapped'); } });
+})();
