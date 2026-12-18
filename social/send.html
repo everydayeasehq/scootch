@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>send</title></head><body>
+<script>
+(async()=>{const f=new URLSearchParams(location.search).get('f');const t=document.body.appendChild(document.createElement('p'));
+try{const r=await fetch(f);const b=await r.blob();t.textContent='fetched '+b.size;
+const send=()=>{ if(window.opener){window.opener.postMessage({kind:'ee-file',name:f.split('/').pop(),type:b.type,blob:b},'https://business.facebook.com');t.textContent+=' sent';} else t.textContent+=' no opener';};
+send();setTimeout(send,1500);}catch(e){t.textContent='error '+e}})();
+</script></body></html>
