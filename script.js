@@ -92,7 +92,7 @@
     {id:'sunflower-yellow', name:'Yellow', hex:'#fec600'},
     {id:'gold', name:'Gold', hex:'#e4bd68'}
   ];
-  const KIT = 15, SET = 7, MAX = 6, DAYS = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
+  const KIT = 20, SET = 7, MAX = 6, DAYS = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
   // Overall assembled size: Standard Kit 130 x 322 mm; each added set adds 96 mm of width.
   const mmW = cols => 130 + 96 * (cols - 1);
   const inch = mm => (mm / 25.4).toFixed(1);
