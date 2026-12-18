@@ -224,3 +224,22 @@ details.examples[open] > summary{border-bottom:1px solid var(--line);margin-bott
   .hero .photo{max-height:46vh;object-fit:cover}
   .hero video.hero-video{max-height:62vh}
 }
+
+/* Where Scootch fits: price scale */
+#compare{background:var(--bg)}
+.scale{list-style:none;margin:32px 0 18px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);align-items:end}
+.scale li{display:flex;flex-direction:column;gap:4px;padding:0}
+.scale .bar{height:calc(var(--step) * 44px);border-radius:14px 14px 4px 4px;background:var(--line);display:flex;align-items:flex-start;justify-content:center;padding-top:10px;margin-bottom:10px;font-weight:700;color:var(--soft)}
+.scale h3{font-size:21px;margin:0}
+.scale p{margin:0;font-size:17px}
+.scale .cost{font-weight:700;font-size:19px}
+.scale .what{color:var(--soft)}
+.scale li.us .bar{background:#b8925a;color:#16291d;font:700 22px/1 "Source Serif 4",Georgia,serif}
+.scale li.us h3,.scale li.us .cost{color:var(--blue)}
+.scale li.us{outline:2px solid #b8925a;outline-offset:8px;border-radius:14px}
+@media(max-width:820px){
+  .scale{grid-template-columns:minmax(0,1fr);gap:22px;align-items:stretch}
+  .scale li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+  .scale .bar{height:40px;width:calc(var(--step) * 20%);border-radius:4px 12px 12px 4px;align-items:center;justify-content:flex-start;padding:0 12px;margin-bottom:6px}
+  .scale li.us{outline-offset:0;padding:10px 12px}
+}
