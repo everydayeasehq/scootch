@@ -28,7 +28,7 @@
   <div class="wrap box">
     <img src="ee-mark.svg" alt="Everyday Ease" width="56" height="56" style="margin-bottom:12px">
 
-    <div id="open" hidden>
+    <div id="open">
       <h1>Help us test Scootch</h1>
       <p>Scootch is a patent-pending, modular kit from Everyday Ease LLC that helps people keep track of the medications they take each week. Instead of sorting pills into a pill box, people keep their pills in the original bottles and use Scootch's day-of-the-week tiles to see at a glance what they've taken.</p>
       <p>We're looking for a few people, especially anyone who helps a parent or loved one, to look through our website and tell us honestly what makes sense and what doesn't. It takes about 15 minutes. It's unpaid, and we can only take the first few people.</p>
@@ -54,7 +54,7 @@
 </main>
 <script>
   const OPEN = true;
-  document.getElementById(OPEN ? 'open' : 'full').hidden = false;
+  if (!OPEN) { document.getElementById('open').hidden = true; document.getElementById('full').hidden = false; }
   const src = (new URLSearchParams(location.search).get('utm_source') || 'direct').replace(/[^\w-]+/g, '-').slice(0, 40);
   const ev = (path, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path, title, event:true}); } catch (e) {} };
   window.addEventListener('load', () => ev((OPEN ? 'tester-page-open/' : 'tester-page-full/') + src, 'Tester page view'));
