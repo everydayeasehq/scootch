@@ -5,41 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Help us test Scootch | Everyday Ease</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Everyday Ease is looking for a few people to look through the Scootch website and share honest feedback. About 15 minutes, unpaid.">
+<meta name="description" content="Everyday Ease is asking for 2 minutes of honest feedback on Scootch. Four quick questions, no name needed.">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
 <link rel="icon" href="ee-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <style>
-  .tester{min-height:100vh;display:grid;place-items:center}
-  .tester ol{padding-left:1.3em;max-width:62ch}
-  .tester li{margin-bottom:8px}
-  .tester .box{max-width:720px}
+  .tester{min-height:100vh}
+  .tester .box{max-width:760px}
   [hidden]{display:none!important}
+  .survey fieldset{border:0;margin:0 0 26px;padding:0}
+  .survey legend{font-weight:700;font-size:21px;margin-bottom:10px;padding:0}
+  .survey .opts{display:flex;flex-wrap:wrap;gap:10px}
+  .survey .opts label{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 18px;border:2px solid #fbf7f0;border-radius:14px;cursor:pointer;font-size:19px}
+  .survey .opts label:has(input:checked){background:#b8925a;color:#16291d;border-color:#b8925a}
+  .survey .opts input{width:22px;height:22px;margin:0;accent-color:#1e3a2a;flex:none}
+  .survey textarea,.survey input[type=text]{width:100%;font:19px "Atkinson Hyperlegible",sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #fbf7f0;background:#fbf7f0;color:#1e3a2a}
+  .survey textarea{min-height:110px}
+  .survey .hint{color:#cfc6b4;font-size:16px;margin:6px 0 0}
+  .look{background:rgba(255,255,255,.08);border-radius:16px;padding:16px 18px;margin:18px 0 28px}
+  .optional{margin-top:48px;border-top:1px solid rgba(255,255,255,.2);padding-top:28px}
+  .optional summary{cursor:pointer;font-weight:700;font-size:20px;min-height:44px}
 </style>
 </head>
 <body>
 <!--
-  TESTING SWITCH: set OPEN to false (below) when enough sessions are in, or when the
-  Userbrain invite link is switched off. Visitors then see "Testing is full".
-  Posts link here (with ?utm_source=reddit or facebook-group etc.), never straight to Userbrain,
-  so closing testing only needs this one change.
+  TESTING SWITCH: set OPEN to false (bottom script) to show "Testing is full" instead.
+  Survey answers are emailed to everydayeasehq@outlook.com through FormSubmit (no name or email collected).
+  Posts link here with ?utm_source=<place>; the source rides along in each answer.
 -->
 <main class="band signup tester">
   <div class="wrap box">
     <img src="ee-mark.svg" alt="Everyday Ease" width="56" height="56" style="margin-bottom:12px">
 
     <div id="open">
-      <h1>Help us test Scootch</h1>
+      <h1>2 minutes of honest feedback?</h1>
       <p>Scootch is a patent-pending, modular kit from Everyday Ease LLC that helps people keep track of the medications they take each week. Instead of sorting pills into a pill box, people keep their pills in the original bottles and use Scootch's day-of-the-week tiles to see at a glance what they've taken.</p>
-      <p>We're looking for a few people, especially anyone who helps a parent or loved one, to look through our website and tell us honestly what makes sense and what doesn't. It takes about 15 minutes. It's unpaid, and we can only take the first few people.</p>
-      <h2 style="font-size:26px;margin-top:24px">How it works</h2>
-      <ol>
-        <li>Tap the button below. It opens Userbrain, the testing service we use.</li>
-        <li>Install the free Userbrain recorder (phone app or Chrome extension) and enter the code it shows you.</li>
-        <li>Follow a few short tasks and think out loud. Your screen and voice are recorded. Userbrain asks for your name and email, which we only use for this test.</li>
-      </ol>
-      <p><strong>Please don't share any personal health details while recording.</strong></p>
-      <p><a class="btn primary" id="go" href="https://participate.userbrain.com/ZJ8299" rel="noopener">Start the test</a></p>
+      <p>We're a tiny new business and would love your honest opinion. Four quick questions. No name or email needed, and please don't share any health details.</p>
+
+      <div class="look">
+        <strong>Step 1:</strong> take a quick look at Scootch (it opens in a new tab), then come back here.
+        <p style="margin:12px 0 0"><a class="btn ghost" id="look" href="./?utm_source=tester-survey#how" target="_blank" rel="noopener">Look at Scootch</a></p>
+      </div>
+
+      <form class="survey" id="survey" action="https://formsubmit.co/everydayeasehq@outlook.com" method="post" novalidate>
+        <input type="hidden" name="_subject" value="New Scootch survey answer">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="source" id="source" value="">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <fieldset>
+          <legend>1. How clear is it what Scootch does?</legend>
+          <div class="opts">
+            <label><input type="radio" name="clarity" value="Very clear" required> Very clear</label>
+            <label><input type="radio" name="clarity" value="Mostly clear"> Mostly clear</label>
+            <label><input type="radio" name="clarity" value="A little confusing"> A little confusing</label>
+            <label><input type="radio" name="clarity" value="Very confusing"> Very confusing</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. The Standard board is $15 and the Kit is $20, plus shipping. A basic pill box costs a few dollars. Scootch's price feels:</legend>
+          <div class="opts">
+            <label><input type="radio" name="price_feel" value="Fair" required> Fair</label>
+            <label><input type="radio" name="price_feel" value="A bit high"> A bit high</label>
+            <label><input type="radio" name="price_feel" value="Too high"> Too high</label>
+            <label><input type="radio" name="price_feel" value="Low, I'd pay more"> Low, I'd pay more</label>
+          </div>
+          <label for="fair" class="hint" style="display:block;margin-top:12px">Optional: what price would feel fair?</label>
+          <input type="text" id="fair" name="fair_price" inputmode="decimal" maxlength="20" placeholder="$">
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Would you buy Scootch?</legend>
+          <div class="opts">
+            <label><input type="radio" name="would_buy" value="Yes, for myself" required> Yes, for myself</label>
+            <label><input type="radio" name="would_buy" value="Yes, for a loved one"> Yes, for a loved one</label>
+            <label><input type="radio" name="would_buy" value="Maybe"> Maybe</label>
+            <label><input type="radio" name="would_buy" value="No"> No</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. What would make Scootch better, or what's holding you back?</legend>
+          <textarea name="comments" id="comments" maxlength="1500" placeholder="Optional. Please don't include health details."></textarea>
+        </fieldset>
+
+        <button class="btn primary" type="submit" id="send">Send my answers</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="thanks" hidden>
+        <h2>Thank you!</h2>
+        <p>Your answers help a lot. If you'd like to hear when Scootch is ready, you can join the waitlist on our site.</p>
+        <p><a class="btn primary" href="./#notify">See Scootch</a></p>
+      </div>
+
+      <details class="optional">
+        <summary>Have 15 more minutes? Optional recorded test</summary>
+        <p>If you'd like to go further, you can try our website while a testing service called Userbrain records your screen and voice. You'd install the free Userbrain recorder (phone app or Chrome extension), enter the code it shows, and follow a few short tasks while thinking out loud. Userbrain asks for your name and email, which we only use for this test. It's unpaid.</p>
+        <p><a class="btn ghost" id="go" href="https://participate.userbrain.com/ZJ8299" rel="noopener">Start the recorded test</a></p>
+      </details>
     </div>
 
     <div id="full" hidden>
@@ -56,10 +121,43 @@
   const OPEN = true;
   if (!OPEN) { document.getElementById('open').hidden = true; document.getElementById('full').hidden = false; }
   const src = (new URLSearchParams(location.search).get('utm_source') || 'direct').replace(/[^\w-]+/g, '-').slice(0, 40);
+  document.getElementById('source').value = src;
   const ev = (path, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path, title, event:true}); } catch (e) {} };
   window.addEventListener('load', () => ev((OPEN ? 'tester-page-open/' : 'tester-page-full/') + src, 'Tester page view'));
-  const go = document.getElementById('go');
-  if (go) go.addEventListener('click', () => ev('tester-start/' + src, 'Tester clicked Start the test'));
+  document.getElementById('look').addEventListener('click', () => ev('survey-look/' + src, 'Survey: opened Scootch'));
+  document.getElementById('go').addEventListener('click', () => ev('tester-start/' + src, 'Tester clicked Start the test'));
+
+  const form = document.getElementById('survey'), msg = document.getElementById('msg'), btn = document.getElementById('send');
+  const live = /(^|\.)(scootchkit\.com|github\.io)$/.test(location.hostname);
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    for (const n of ['clarity', 'price_feel', 'would_buy']) {
+      if (!form.querySelector('input[name="' + n + '"]:checked')) { msg.textContent = 'Please answer questions 1 to 3.'; form.querySelector('input[name="' + n + '"]').focus(); return; }
+    }
+    const data = Object.fromEntries(new FormData(form));
+    const done = () => { form.hidden = true; document.getElementById('thanks').hidden = false; document.getElementById('thanks').scrollIntoView(); };
+    if (data._honey) { done(); return; }
+    delete data._honey;
+    if (!live) { done(); return; }
+    btn.disabled = true; btn.textContent = 'Sending...'; msg.textContent = '';
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 20000);
+    try {
+      const r = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(data), signal: ctrl.signal
+      });
+      const res = await r.json().catch(() => ({}));
+      if (r.ok && String(res.success) === 'true') {
+        ev('survey-sent/' + src + '/' + data.would_buy.replace(/[^\w]+/g, '-'), 'Survey sent');
+        done(); return;
+      }
+      msg.textContent = "Sorry, that didn't go through. Please try again in a moment.";
+    } catch (err) {
+      msg.textContent = "Sorry, that didn't go through. Please try again in a moment.";
+    } finally {
+      clearTimeout(timer); btn.disabled = false; btn.textContent = 'Send my answers';
+    }
+  });
 </script>
 <script data-goatcounter="https://everydayeasehq.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
