@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help us test Scootch | Everyday Ease</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Everyday Ease is looking for a few people to look through the Scootch website and share honest feedback. About 15 minutes, unpaid.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
+<link rel="icon" href="ee-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tester{min-height:100vh;display:grid;place-items:center}
+  .tester ol{padding-left:1.3em;max-width:62ch}
+  .tester li{margin-bottom:8px}
+  .tester .box{max-width:720px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<!--
+  TESTING SWITCH: set OPEN to false (below) when enough sessions are in, or when the
+  Userbrain invite link is switched off. Visitors then see "Testing is full".
+  Posts link here (with ?utm_source=reddit or facebook-group etc.), never straight to Userbrain,
+  so closing testing only needs this one change.
+-->
+<main class="band signup tester">
+  <div class="wrap box">
+    <img src="ee-mark.svg" alt="Everyday Ease" width="56" height="56" style="margin-bottom:12px">
+
+    <div id="open" hidden>
+      <h1>Help us test Scootch</h1>
+      <p>Scootch is a patent-pending, modular kit from Everyday Ease LLC that helps people keep track of the medications they take each week. Instead of sorting pills into a pill box, people keep their pills in the original bottles and use Scootch's day-of-the-week tiles to see at a glance what they've taken.</p>
+      <p>We're looking for a few people, especially anyone who helps a parent or loved one, to look through our website and tell us honestly what makes sense and what doesn't. It takes about 15 minutes. It's unpaid, and we can only take the first few people.</p>
+      <h2 style="font-size:26px;margin-top:24px">How it works</h2>
+      <ol>
+        <li>Tap the button below. It opens Userbrain, the testing service we use.</li>
+        <li>Install the free Userbrain recorder (phone app or Chrome extension) and enter the code it shows you.</li>
+        <li>Follow a few short tasks and think out loud. Your screen and voice are recorded. Userbrain asks for your name and email, which we only use for this test.</li>
+      </ol>
+      <p><strong>Please don't share any personal health details while recording.</strong></p>
+      <p><a class="btn primary" id="go" href="https://participate.userbrain.com/ZJ8299" rel="noopener">Start the test</a></p>
+    </div>
+
+    <div id="full" hidden>
+      <h1>Testing is full. Thank you!</h1>
+      <p>We've heard from all the testers we can take for now. Thank you so much for wanting to help.</p>
+      <p>You can still look at Scootch and join the waitlist to hear when it's ready.</p>
+      <p><a class="btn primary" href="./">See Scootch</a></p>
+    </div>
+
+    <p class="small" style="margin-top:28px">Everyday Ease LLC · <a href="mailto:everydayeasehq@outlook.com">everydayeasehq@outlook.com</a> · <a href="privacy.html">Privacy</a></p>
+  </div>
+</main>
+<script>
+  const OPEN = true;
+  document.getElementById(OPEN ? 'open' : 'full').hidden = false;
+  const src = (new URLSearchParams(location.search).get('utm_source') || 'direct').replace(/[^\w-]+/g, '-').slice(0, 40);
+  const ev = (path, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path, title, event:true}); } catch (e) {} };
+  window.addEventListener('load', () => ev((OPEN ? 'tester-page-open/' : 'tester-page-full/') + src, 'Tester page view'));
+  const go = document.getElementById('go');
+  if (go) go.addEventListener('click', () => ev('tester-start/' + src, 'Tester clicked Start the test'));
+</script>
+<script data-goatcounter="https://everydayeasehq.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
