@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Help us test Scootch | Everyday Ease</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Everyday Ease is asking for 2 minutes of honest feedback on Scootch. Five quick questions, no name needed.">
+<meta name="description" content="Everyday Ease is asking for 2 minutes of honest feedback on Scootch. Six quick questions, no name needed.">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
 <link rel="icon" href="ee-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -40,7 +40,7 @@
     <div id="open">
       <h1>2 minutes of honest feedback?</h1>
       <p>Scootch is a patent-pending, modular kit from Everyday Ease LLC that helps people keep track of the medications they take each week. Instead of sorting pills into a pill box, people keep their pills in the original bottles and use Scootch's day-of-the-week tiles to see at a glance what they've taken.</p>
-      <p>We're a tiny new business and would love your honest opinion. Five quick questions. No name or email needed, and please don't share any health details.</p>
+      <p>We're a tiny new business and would love your honest opinion. Six quick questions. No name or email needed, and please don't share any health details.</p>
 
       <div class="look">
         <strong>Step 1:</strong> take a quick look at Scootch (it opens in a new tab), then come back here.
@@ -71,8 +71,6 @@
             <label><input type="radio" name="price_feel" value="Too high"> Too high</label>
             <label><input type="radio" name="price_feel" value="Low, I'd pay more"> Low, I'd pay more</label>
           </div>
-          <label for="fair" class="hint" style="display:block;margin-top:12px">Optional: what price would feel fair?</label>
-          <input type="text" id="fair" name="fair_price" inputmode="decimal" maxlength="20" placeholder="$">
         </fieldset>
 
         <fieldset>
@@ -93,13 +91,19 @@
           <div class="opts">
             <label><input type="radio" name="would_buy" value="Yes, for myself" required> Yes, for myself</label>
             <label><input type="radio" name="would_buy" value="Yes, for a loved one"> Yes, for a loved one</label>
+            <label><input type="radio" name="would_buy" value="Yes, for both"> Yes, for both</label>
             <label><input type="radio" name="would_buy" value="Maybe"> Maybe</label>
             <label><input type="radio" name="would_buy" value="No"> No</label>
           </div>
         </fieldset>
 
         <fieldset>
-          <legend>5. What would make Scootch better, or what's holding you back?</legend>
+          <legend><label for="pay">5. How much would you be willing to pay for Scootch?</label></legend>
+          <input type="text" id="pay" name="willing_to_pay" maxlength="40" placeholder="For example $10, or not sure" required>
+        </fieldset>
+
+        <fieldset>
+          <legend>6. What would make Scootch better, or what's holding you back?</legend>
           <textarea name="comments" id="comments" maxlength="1500" placeholder="Optional. Please don't include health details."></textarea>
         </fieldset>
 
@@ -145,8 +149,10 @@
   form.addEventListener('submit', async e => {
     e.preventDefault();
     for (const n of ['clarity', 'price_feel', 'kit_task', 'would_buy']) {
-      if (!form.querySelector('input[name="' + n + '"]:checked')) { msg.textContent = 'Please answer questions 1 to 4.'; form.querySelector('input[name="' + n + '"]').focus(); return; }
+      if (!form.querySelector('input[name="' + n + '"]:checked')) { msg.textContent = 'Please answer questions 1 to 5.'; form.querySelector('input[name="' + n + '"]').focus(); return; }
     }
+    const pay = document.getElementById('pay');
+    if (!pay.value.trim()) { msg.textContent = 'Please answer questions 1 to 5.'; pay.focus(); return; }
     const data = Object.fromEntries(new FormData(form));
     const done = () => { form.hidden = true; document.getElementById('thanks').hidden = false; document.getElementById('thanks').scrollIntoView(); };
     if (data._honey) { done(); return; }
