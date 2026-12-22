@@ -512,13 +512,13 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       <div>
         <h2>Scootch not for you?</h2>
         <p class="gift-lead">Give one to someone who'd use it.</p>
-        <p>Know someone who's tired of filling a pill box? Buy a Scootch as a gift. You pick the board or Kit, and you pick who gets it.</p>
+        <p>Buy a Scootch as a gift. You pick the board or Kit, and you pick who gets it.</p>
         <p>Gifts are the same price as any other Scootch: Standard board $15, Kit $20, Wide board $25, plus shipping.</p>
-        <p><strong>Not sure who to give it to?</strong> Think of a neighbor, a grandparent, or a friend who keeps their bottles on the counter. You could also ask a local senior center if they'd like one.</p>
+        <p><strong>Not sure who to give it to?</strong> Think of a neighbor, a grandparent, or a friend who may need a little help organizing their pill bottles. You could also ask a local senior center if they'd like one.</p>
       </div>
       <div class="gift-act">
         <a class="btn primary" href="#notify" data-gift>I want to give one</a>
-        <p class="hint">Scootch isn't on sale yet. Join the free waitlist and we'll email you when you can order. No payment now.</p>
+        <p class="hint">Scootch isn't on sale yet. Join the free waitlist, add a gift message if you like, and we'll email you when you can order. No payment now.</p>
       </div>
     </div>
   </div>
@@ -556,6 +556,13 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <label><input type="radio" name="interest" value="Not sure yet" data-choice="unsure"> Not sure yet</label>
       </fieldset>
       <label class="gift-check"><input type="checkbox" name="gift" id="signup-gift" value="Yes, a gift for someone else"> This would be a gift</label>
+      <!-- Shown only when the gift box is ticked. The text below is the default gift message. -->
+      <fieldset class="gift-msg" id="gift-msg" hidden disabled>
+        <label for="gift-text">Your gift message</label>
+        <textarea id="gift-text" name="gift_message" rows="3" maxlength="200" aria-describedby="gift-hint">Monday, Tuesday, all week through, here's a little Scootch from me to you!</textarea>
+        <p class="gift-hint" id="gift-hint">Keep this one or write your own, up to 200 characters.</p>
+        <label class="gift-check"><input type="checkbox" id="gift-none"> No message</label>
+      </fieldset>
       <label class="sr" for="signup-email">Email address</label>
       <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
       <button class="btn primary" type="submit">Notify me</button>

@@ -32,9 +32,21 @@
     r.addEventListener('change', () => pick(r.dataset.choice)));
 
   // "I want to give one" ticks the gift box in the sign-up form, so the waitlist email says it's a gift.
+  // Ticking it shows the gift message, which can be edited or turned off with "No message".
   const gift = document.getElementById('signup-gift');
+  const giftBox = document.getElementById('gift-msg');
+  const giftText = document.getElementById('gift-text');
+  const giftNone = document.getElementById('gift-none');
+  const syncGift = () => {
+    giftBox.hidden = giftBox.disabled = !gift.checked;
+    giftText.disabled = giftNone.checked;
+  };
+  gift.addEventListener('change', syncGift);
+  giftNone.addEventListener('change', syncGift);
+  window.addEventListener('pageshow', syncGift);
+  syncGift();
   document.querySelectorAll('a[data-gift]').forEach(a => a.addEventListener('click', () => {
-    gift.checked = true;
+    gift.checked = true; syncGift();
     try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path: 'gift-button', title: 'Gift button', event: true}); } catch (e) {}
   }));
 
@@ -52,13 +64,14 @@
     if (build && chosen.dataset.choice !== 'kit' && chosen.dataset.choice !== 'extras') build.value = '';
     if (!live) {
       say('Thanks! (Preview only: nothing was sent.)');
-      form.reset();
+      form.reset(); syncGift();
       document.querySelectorAll('.card').forEach(c => c.classList.remove('picked'));
       return;
     }
     const data = Object.fromEntries(new FormData(form));
     if (data._honey) { location.href = 'thanks.html'; return; }
     delete data._honey; delete data._next;
+    if (gift.checked) data.gift_message = (data.gift_message || '').trim() || 'No message';
     btn.disabled = true; btn.textContent = 'Sending...'; say('');
     const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 20000);
     try {
