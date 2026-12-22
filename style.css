@@ -243,3 +243,13 @@ details.examples[open] > summary{border-bottom:1px solid var(--line);margin-bott
   .scale .bar{height:40px;width:calc(var(--step) * 20%);border-radius:4px 12px 12px 4px;align-items:center;justify-content:flex-start;padding:0 12px;margin-bottom:6px}
   .scale li.us{outline-offset:0;padding:10px 12px}
 }
+
+/* Gift section, and the gift checkbox in the sign-up form */
+.gift{padding-top:0}
+.gift-box{border:2px solid #b8925a;border-radius:22px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.gift-box h2{margin-bottom:.2em}
+.gift-lead{font:700 clamp(22px,2.4vw,28px)/1.25 "Source Serif 4",Georgia,serif}
+.gift-act p{margin:14px 0 0}
+.signup .gift-check{flex:1 1 100%;display:flex;gap:10px;align-items:center;justify-content:center;min-height:44px;cursor:pointer}
+.signup .gift-check input{flex:none;width:24px;height:24px;min-height:0;margin:0;padding:0;accent-color:#b8925a}
+@media(max-width:820px){.gift-box{grid-template-columns:minmax(0,1fr)}}

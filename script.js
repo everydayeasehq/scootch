@@ -31,6 +31,13 @@
   form.querySelectorAll('input[name="interest"]').forEach(r =>
     r.addEventListener('change', () => pick(r.dataset.choice)));
 
+  // "I want to give one" ticks the gift box in the sign-up form, so the waitlist email says it's a gift.
+  const gift = document.getElementById('signup-gift');
+  document.querySelectorAll('a[data-gift]').forEach(a => a.addEventListener('click', () => {
+    gift.checked = true;
+    try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path: 'gift-button', title: 'Gift button', event: true}); } catch (e) {}
+  }));
+
   // Sends through FormSubmit's AJAX endpoint, so the page never hangs on a slow redirect:
   // the visitor always gets a message, and a stuck request gives up after 20 seconds.
   const btn = form.querySelector('button[type="submit"]');
