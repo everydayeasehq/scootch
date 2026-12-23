@@ -1,4 +1,0 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>send</title></head><body><p id="s">loading</p><script>
-(async()=>{const f=new URLSearchParams(location.search).get('f');const b=await (await fetch('../'+f)).blob();document.getElementById('s').textContent='ready '+b.size;
-const send=()=>{if(window.opener)window.opener.postMessage({eeFile:b,name:f},'*');};send();setInterval(send,1500);})();
-</script></body></html>
